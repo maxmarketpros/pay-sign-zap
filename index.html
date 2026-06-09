@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Pay &amp; Sign · Create Task</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #1677FF;
+      --accent-2: #2B8AFF;
+      --accent-bg: rgba(22, 119, 255, 0.08);
+      --ink: #0b132b;
+      --muted: #677489;
+      --bg: #f7f9fc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --red: #b91c1c;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(140% 100% at 100% 0%, rgba(22,119,255,0.14) 0%, transparent 60%),
+        radial-gradient(120% 100% at 0% 100%, rgba(116,211,255,0.14) 0%, transparent 65%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+
+    /* Header */
+    .head { text-align: center; margin-bottom: 36px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: #fff;
+      border: 1px solid rgba(22,119,255,0.3);
+      border-radius: 999px;
+      box-shadow: 0 1px 2px rgba(17,35,68,0.06);
+    }
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(34px, 6vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+    }
+    h1 .u {
+      background: linear-gradient(transparent 70%, rgba(22,119,255,0.25) 0);
+    }
+    .head p { margin: 0 auto; max-width: 600px; color: var(--muted); font-size: 17px; line-height: 1.6; }
+
+    /* Card */
+    .card-wrap {
+      position: relative;
+      padding: 1.5px;
+      border-radius: var(--radius);
+      background: linear-gradient(140deg, rgba(22,119,255,0.55) 0%, rgba(116,211,255,0.4) 40%, rgba(220,230,242,0.4) 100%);
+      box-shadow: 0 4px 14px rgba(17,35,68,0.1), 0 30px 80px rgba(22,119,255,0.16);
+    }
+    .card {
+      background: var(--surface);
+      border-radius: calc(var(--radius) - 2px);
+      padding: 32px;
+      overflow: hidden;
+    }
+    @media (max-width: 560px) { .card { padding: 22px; } }
+
+    /* Section header */
+    .section { margin-top: 38px; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+    .section:first-of-type { margin-top: 0; }
+    .section .num {
+      font-size: 11px; font-weight: 700; font-family: ui-monospace, monospace;
+      letter-spacing: 0.06em; padding: 4px 8px; border-radius: 6px;
+      background: var(--accent-bg); color: var(--accent);
+    }
+    .section h2 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+    .section .sub { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+
+    /* Grid + fields */
+    .grid { display: grid; gap: 16px; }
+    .g2 { grid-template-columns: 1fr 1fr; }
+    .g3 { grid-template-columns: 1fr 1fr 1fr; }
+    @media (max-width: 560px) { .g2, .g3 { grid-template-columns: 1fr; } }
+    .row { margin-top: 16px; }
+
+    label.field { display: block; }
+    .field > .lab { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+    .field .opt { color: var(--muted); font-weight: 500; margin-left: 4px; }
+
+    input[type="text"], input[type="email"], input[type="tel"], input[type="number"], textarea, select {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: box-shadow .15s, border-color .15s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    textarea { resize: vertical; min-height: 84px; }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(22,119,255,0.18);
+    }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23677489' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 38px;
+    }
+
+    /* Radio pills */
+    .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; font-size: 14px; font-weight: 600;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--bg); cursor: pointer; transition: all .12s;
+      user-select: none;
+    }
+    .pill input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+    .pill.on { background: var(--accent-bg); border-color: rgba(22,119,255,0.45); color: var(--accent); }
+
+    /* Task checkboxes */
+    .tasks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .tasks { grid-template-columns: 1fr; } }
+    .task {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 11px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--bg); cursor: pointer; transition: all .12s; user-select: none;
+    }
+    .task input { accent-color: var(--accent); width: 16px; height: 16px; margin-top: 2px; }
+    .task.on { background: var(--accent-bg); border-color: rgba(22,119,255,0.45); }
+    .task.disabled { opacity: .5; cursor: not-allowed; }
+    .task span { font-size: 14px; font-weight: 500; line-height: 1.35; }
+    .task .note { display: block; font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+
+    /* Totals */
+    .totals { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+    @media (max-width: 560px) { .totals { grid-template-columns: 1fr; } }
+    .total {
+      padding: 14px 16px; border-radius: var(--radius-sm);
+      background: var(--accent-bg); border: 1px solid rgba(22,119,255,0.3);
+    }
+    .total .t { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+    .total .v { margin-top: 4px; font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    /* Auth */
+    .auth {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--bg); cursor: pointer; margin-top: 32px; transition: all .12s;
+    }
+    .auth.on { background: rgba(22,163,74,0.08); border-color: rgba(22,163,74,0.35); }
+    .auth input { accent-color: var(--accent); width: 16px; height: 16px; margin-top: 2px; }
+    .auth span { font-size: 14px; font-weight: 600; line-height: 1.4; }
+
+    /* Button */
+    .btn {
+      width: 100%; margin-top: 28px; padding: 15px; font-size: 17px; font-weight: 600;
+      font-family: inherit; color: #fff; cursor: pointer; border: none;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%);
+      box-shadow: 0 1px 2px rgba(17,35,68,0.1), 0 4px 12px rgba(22,119,255,0.25);
+      transition: transform .12s, box-shadow .12s;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 2px 4px rgba(17,35,68,0.12), 0 8px 24px rgba(22,119,255,0.3); }
+    .btn:disabled { opacity: .6; cursor: default; transform: none; }
+
+    .foot { margin-top: 12px; text-align: center; font-size: 12px; color: var(--muted); }
+
+    .err {
+      margin-top: 16px; padding: 11px 14px; font-size: 13px;
+      background: rgba(229,62,62,0.08); border: 1px solid rgba(229,62,62,0.3);
+      color: var(--red); border-radius: var(--radius-sm); display: none;
+    }
+
+    .hidden-field { position: absolute; left: -9999px; }
+
+    /* Success */
+    #success { display: none; text-align: center; padding: 56px 24px; }
+    #success .check {
+      width: 64px; height: 64px; border-radius: 999px; margin: 0 auto 18px;
+      background: var(--green-bg); color: var(--green);
+      display: flex; align-items: center; justify-content: center; font-size: 32px;
+    }
+    #success h3 { margin: 0 0 10px; font-size: 26px; font-weight: 700; }
+    #success p { margin: 0 auto 18px; max-width: 420px; color: var(--muted); font-size: 15px; }
+    #success button {
+      background: none; border: none; color: var(--accent); font-weight: 600;
+      font-size: 14px; cursor: pointer; font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <span class="badge">🔒 Internal · Sales Team</span>
+      <h1>Pay &amp; Sign <span class="u">Create Task</span></h1>
+      <p>Capture the deal details and send them straight to the team.</p>
+    </div>
+
+    <div class="card-wrap">
+      <div class="card">
+
+        <!-- SUCCESS -->
+        <div id="success">
+          <div class="check">✓</div>
+          <h3>Deal submitted.</h3>
+          <p>The team has been notified with all the deal details.</p>
+          <button type="button" onclick="resetForm()">Submit another deal</button>
+        </div>
+
+        <!-- FORM -->
+        <form name="pay-sign-create-task" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" id="payForm">
+          <input type="hidden" name="form-name" value="pay-sign-create-task" />
+          <input type="hidden" name="page-source" value="/pay-sign-create-task" />
+          <input type="hidden" name="tasks-necessary" id="tasksHidden" />
+          <input type="hidden" name="todays-total" id="todaysTotalHidden" />
+          <input type="hidden" name="commitment-total" id="commitmentTotalHidden" />
+          <input type="hidden" name="payment-authorized" id="authHidden" value="No" />
+          <p class="hidden-field">
+            <label>Don't fill this out: <input name="bot-field" /></label>
+          </p>
+
+          <!-- 01 Client info -->
+          <div class="section"><span class="num">01</span><div><h2>Client info</h2><p class="sub">Who is the customer?</p></div></div>
+          <div class="grid g2">
+            <label class="field"><span class="lab">Company name (for display on Google, etc.)</span>
+              <input type="text" name="company-name" placeholder="Smith Plumbing" required /></label>
+            <label class="field"><span class="lab">Year established</span>
+              <input type="text" name="year-established" placeholder="2014" required /></label>
+          </div>
+          <div class="grid g2 row">
+            <label class="field"><span class="lab">Business owner / primary contact</span>
+              <input type="text" name="owner-contact" placeholder="John Smith" required /></label>
+            <label class="field"><span class="lab">Email address (VERIFY)</span>
+              <input type="email" name="email" placeholder="john@smithplumbing.com" required /></label>
+          </div>
+          <div class="grid g2 row">
+            <label class="field"><span class="lab">Business (public) phone number</span>
+              <input type="tel" name="business-phone" placeholder="(555) 123-4567" required /></label>
+            <label class="field"><span class="lab">Contact phone number</span>
+              <input type="tel" name="contact-phone" placeholder="(555) 987-6543" required /></label>
+          </div>
+
+          <!-- 02 Address -->
+          <div class="section"><span class="num">02</span><div><h2>Business address</h2></div></div>
+          <label class="field"><span class="lab">Postal address</span>
+            <input type="text" name="address" placeholder="123 Main St" required /></label>
+          <div class="grid g3 row">
+            <label class="field"><span class="lab">City</span>
+              <input type="text" name="city" placeholder="Irvine" required /></label>
+            <label class="field"><span class="lab">State</span>
+              <input type="text" name="state" placeholder="CA" required /></label>
+            <label class="field"><span class="lab">Zip code</span>
+              <input type="text" name="zip" placeholder="92614" required /></label>
+          </div>
+
+          <!-- 03 Services -->
+          <div class="section"><span class="num">03</span><div><h2>Services &amp; website</h2></div></div>
+          <label class="field"><span class="lab">Client's website domain</span>
+            <input type="text" name="website" placeholder="www.smithplumbing.com" required /></label>
+          <label class="field row"><span class="lab">Client's primary services <span class="opt">(top three or less)</span></span>
+            <textarea name="services" placeholder="Drain cleaning, water heater install, leak repair" required></textarea></label>
+
+          <!-- 04 Plan & commitment -->
+          <div class="section"><span class="num">04</span><div><h2>Plan &amp; commitment</h2></div></div>
+          <div class="field"><span class="lab">Plan selected</span>
+            <div class="pills" id="planPills"></div>
+          </div>
+          <div class="field row"><span class="lab">Tasks necessary <span class="opt">(multi-select)</span></span>
+            <div class="tasks" id="taskGrid"></div>
+          </div>
+          <div class="field row"><span class="lab">Minimum monthly commitment (months)</span>
+            <div class="pills" id="commitPills"></div>
+          </div>
+
+          <!-- 05 Attribution -->
+          <div class="section"><span class="num">05</span><div><h2>Attribution</h2><p class="sub">Who closed and opened this deal?</p></div></div>
+          <div class="grid g2">
+            <label class="field"><span class="lab">Closer</span>
+              <select name="closer" id="closerSel" required></select></label>
+            <label class="field"><span class="lab">Opener</span>
+              <select name="opener" id="openerSel" required></select></label>
+          </div>
+
+          <!-- 06 Pricing -->
+          <div class="section"><span class="num">06</span><div><h2>Pricing</h2><p class="sub">No dollar signs — numbers only.</p></div></div>
+          <div class="grid g3">
+            <label class="field"><span class="lab">Setup (or annual) fee</span>
+              <input type="number" name="setup-fee" id="setupFee" inputmode="decimal" placeholder="500" required /></label>
+            <label class="field"><span class="lab">Monthly ("N/A" if annual)</span>
+              <input type="text" name="monthly-fee" id="monthlyFee" placeholder="300" required /></label>
+            <label class="field"><span class="lab">Today's day of month (N/A for annual)</span>
+              <input type="text" name="todays-day-of-month" placeholder="21st or N/A" required /></label>
+          </div>
+          <div class="totals">
+            <div class="total"><div class="t">Today's total (setup + monthly)</div><div class="v" id="todaysTotalView">$0.00</div></div>
+            <div class="total"><div class="t">Total during commitment</div><div class="v" id="commitmentTotalView">$0.00</div></div>
+          </div>
+
+          <!-- 07 Authorization -->
+          <label class="auth" id="authBox">
+            <input type="checkbox" id="authCheck" required />
+            <span>I confirm client has ALREADY GIVEN PAYMENT METHOD and HAS AUTHORIZED PAYMENT.</span>
+          </label>
+
+          <div class="err" id="errBox"></div>
+
+          <button type="submit" class="btn" id="submitBtn">Submit deal to team →</button>
+          <p class="foot">🛡️ Submission is delivered instantly to the team.</p>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var PLAN_OPTIONS = ["StarterMark", "LocalMark", "ServicePro", "Signature", "Google Ads", "Website Only"];
+    var TASK_OPTIONS = ["New Website", "New Logo", "Social Media Campaign", "Google Verification", "Maps & Directories", "Payment Integration & Processing Through Website", "Google Ads"];
+    var COMMITMENT_OPTIONS = ["6", "12", "24"];
+    var CLOSER_OPTIONS = ["Myles Berniard-Mendez", "Dan Carroll", "Abel Diaz", "Lucas Herman", "Pablo Brescia", "Brandon Lopez", "Joseph Stirling", "Lawrence Welsh", "Clay Haworth"];
+    var OPENER_OPTIONS = ["Self", "Michael Stirling", "EGYPT", "Larry Welsh", "Brandon Lopez", "Myles Berniard-Mendez"];
+
+    // Tasks greyed-out (disabled) for these plans:
+    var TASK_DISALLOWED = {
+      "StarterMark": ["Social Media Campaign", "Maps & Directories"],
+      "LocalMark": ["Social Media Campaign"]
+    };
+    // Tasks shown ONLY for these plans (hidden otherwise):
+    var TASK_EXCLUSIVE = {
+      "Google Ads": ["ServicePro", "Signature"]
+    };
+
+    var form = document.getElementById("payForm");
+
+    // --- build plan pills ---
+    var planPills = document.getElementById("planPills");
+    PLAN_OPTIONS.forEach(function (p) {
+      var l = document.createElement("label");
+      l.className = "pill";
+      l.innerHTML = '<input type="radio" name="plan-selected" value="' + p + '" required /> ' + p;
+      planPills.appendChild(l);
+    });
+
+    // --- build commitment pills ---
+    var commitPills = document.getElementById("commitPills");
+    COMMITMENT_OPTIONS.forEach(function (c) {
+      var l = document.createElement("label");
+      l.className = "pill";
+      l.innerHTML = '<input type="radio" name="commitment-months" value="' + c + '" required /> ' + c;
+      commitPills.appendChild(l);
+    });
+
+    // --- build task checkboxes ---
+    var taskGrid = document.getElementById("taskGrid");
+    TASK_OPTIONS.forEach(function (t) {
+      var l = document.createElement("label");
+      l.className = "task";
+      l.setAttribute("data-task", t);
+      l.innerHTML = '<input type="checkbox" /><span>' + t + '<span class="note"></span></span>';
+      taskGrid.appendChild(l);
+    });
+
+    // --- build selects ---
+    function fillSelect(sel, opts) {
+      var o = document.createElement("option");
+      o.value = ""; o.textContent = "SELECT ONE";
+      sel.appendChild(o);
+      opts.forEach(function (v) {
+        var op = document.createElement("option");
+        op.value = v; op.textContent = v;
+        sel.appendChild(op);
+      });
+    }
+    fillSelect(document.getElementById("closerSel"), CLOSER_OPTIONS);
+    fillSelect(document.getElementById("openerSel"), OPENER_OPTIONS);
+
+    // --- helpers ---
+    function currentPlan() {
+      var r = form.querySelector('input[name="plan-selected"]:checked');
+      return r ? r.value : "";
+    }
+    function toNumber(s) {
+      var n = parseFloat(String(s).replace(/[^0-9.\-]/g, ""));
+      return isFinite(n) ? n : 0;
+    }
+    function money(n) {
+      return n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
+    }
+
+    function refreshTasks() {
+      var plan = currentPlan();
+      document.querySelectorAll(".task").forEach(function (el) {
+        var label = el.getAttribute("data-task");
+        var cb = el.querySelector("input");
+        var note = el.querySelector(".note");
+        var exclusive = TASK_EXCLUSIVE[label];
+        var hidden = exclusive ? exclusive.indexOf(plan) === -1 : false;
+        var disabled = (TASK_DISALLOWED[plan] || []).indexOf(label) !== -1;
+        el.style.display = hidden ? "none" : "";
+        cb.disabled = disabled || hidden;
+        if (hidden || disabled) cb.checked = false;
+        el.classList.toggle("disabled", disabled);
+        el.classList.toggle("on", cb.checked);
+        note.textContent = disabled && plan ? "Not in " + plan : "";
+      });
+      syncTasks();
+    }
+
+    function syncTasks() {
+      var picked = [];
+      document.querySelectorAll(".task").forEach(function (el) {
+        var cb = el.querySelector("input");
+        if (el.style.display !== "none" && !cb.disabled && cb.checked) {
+          picked.push(el.getAttribute("data-task"));
+        }
+      });
+      document.getElementById("tasksHidden").value = picked.join(", ");
+    }
+
+    function recalc() {
+      var setup = toNumber(document.getElementById("setupFee").value);
+      var monthly = toNumber(document.getElementById("monthlyFee").value);
+      var commitEl = form.querySelector('input[name="commitment-months"]:checked');
+      var commit = commitEl ? toNumber(commitEl.value) : 0;
+      var today = setup + monthly;
+      var total = setup + monthly * commit;
+      document.getElementById("todaysTotalView").textContent = money(today);
+      document.getElementById("commitmentTotalView").textContent = money(total);
+      document.getElementById("todaysTotalHidden").value = today.toFixed(2);
+      document.getElementById("commitmentTotalHidden").value = total.toFixed(2);
+    }
+
+    // --- events ---
+    form.addEventListener("change", function (e) {
+      var t = e.target;
+      if (t.name === "plan-selected") {
+        document.querySelectorAll('#planPills .pill').forEach(function (p) {
+          p.classList.toggle("on", p.querySelector("input").checked);
+        });
+        refreshTasks();
+      }
+      if (t.name === "commitment-months") {
+        document.querySelectorAll('#commitPills .pill').forEach(function (p) {
+          p.classList.toggle("on", p.querySelector("input").checked);
+        });
+        recalc();
+      }
+      if (t.closest(".task")) {
+        var box = t.closest(".task");
+        box.classList.toggle("on", t.checked);
+        syncTasks();
+      }
+      if (t.id === "authCheck") {
+        document.getElementById("authBox").classList.toggle("on", t.checked);
+        document.getElementById("authHidden").value = t.checked ? "Yes" : "No";
+      }
+    });
+
+    document.getElementById("setupFee").addEventListener("input", recalc);
+    document.getElementById("monthlyFee").addEventListener("input", recalc);
+
+    // --- submit (AJAX to Netlify) ---
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      syncTasks();
+      recalc();
+      document.getElementById("authHidden").value = document.getElementById("authCheck").checked ? "Yes" : "No";
+
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+
+      var btn = document.getElementById("submitBtn");
+      var errBox = document.getElementById("errBox");
+      btn.disabled = true; btn.textContent = "Sending…"; errBox.style.display = "none";
+
+      var body = new URLSearchParams(new FormData(form)).toString();
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body
+      }).then(function (res) {
+        if (!res.ok) throw new Error("Submission failed (" + res.status + ")");
+        form.style.display = "none";
+        document.getElementById("success").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }).catch(function (err) {
+        errBox.textContent = err.message + ". Please try again, or email info@maxmarketpros.com.";
+        errBox.style.display = "block";
+        btn.disabled = false; btn.textContent = "Submit deal to team →";
+      });
+    });
+
+    function resetForm() {
+      form.reset();
+      document.querySelectorAll(".pill.on, .task.on").forEach(function (el) { el.classList.remove("on"); });
+      document.getElementById("authBox").classList.remove("on");
+      document.getElementById("authHidden").value = "No";
+      refreshTasks();
+      recalc();
+      document.getElementById("success").style.display = "none";
+      form.style.display = "block";
+    }
+
+    // init
+    refreshTasks();
+    recalc();
+  </script>
+</body>
+</html>

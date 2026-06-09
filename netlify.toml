@@ -1,0 +1,12 @@
+# Dedicated static "Pay & Sign / Create Task" form site.
+# No build step — Netlify serves index.html from the repo root and
+# auto-detects the <form data-netlify="true"> at deploy time.
+
+[build]
+  publish = "."
+
+# Keep this internal tool out of search engines.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
