@@ -350,8 +350,11 @@
     var PLAN_OPTIONS = ["StarterMark", "LocalMark", "ServicePro", "Signature", "Google Ads", "Website Only"];
     var TASK_OPTIONS = ["New Website", "New Logo", "Social Media Campaign", "Google Verification", "Maps & Directories", "Payment Integration & Processing Through Website", "Google Ads"];
     var COMMITMENT_OPTIONS = ["6", "12", "24"];
-    var CLOSER_OPTIONS = ["Myles Berniard-Mendez", "Dan Carroll", "Muzammil Ibrahim", "William", "Joseph Stirling", "Brandon Lopez", "Lawrence Welsh", "Michael Stirling", "Hector"];
-    var OPENER_OPTIONS = ["Self", "Michael Stirling", "EGYPT", "Larry Welsh", "Brandon Lopez", "Myles Berniard-Mendez"];
+    // Sales roster — shared by both the Closer and Opener dropdowns.
+    var TEAM_MEMBERS = ["Myles Berniard-Mendez", "Dan Carroll", "Muzammil Ibrahim", "William", "Joseph Stirling", "Brandon Lopez", "Lawrence Welsh", "Michael Stirling", "Hector"];
+    var CLOSER_OPTIONS = TEAM_MEMBERS;
+    // Openers can also be "Self" (the closer sourced the deal themselves).
+    var OPENER_OPTIONS = ["Self"].concat(TEAM_MEMBERS);
 
     // Tasks greyed-out (disabled) for these plans:
     var TASK_DISALLOWED = {
